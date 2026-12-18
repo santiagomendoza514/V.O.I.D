@@ -43,7 +43,7 @@ const cardData: { title: string; menuItems: ItemMenu[]; backgroundImage: string 
 
 const CategoryCards = () => {
   return (
-    <section className="bg-[#F9F6EE] py-10">
+    <section className="bg-[#FFFFFF] py-10">
       <div className="container mx-auto flex justify-center items-center gap-8">
         {cardData.map((card) => (
           <FlippableCard

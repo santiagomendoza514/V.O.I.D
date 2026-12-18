@@ -2,7 +2,6 @@
 
 import React, { useState, useRef } from "react";
 import {ArrowUpFromDot } from "lucide-react";   
-import { useWindowSize } from '@/hooks/useWindowSize';
 import CurvedLoop from './CurvedLoop';
 import ShinyText from '../ShinyText';
 import DecryptedText from '../DecryptedText';
@@ -12,7 +11,6 @@ import TextType from '../TextType';
 const Footer = () => {
 
   const [isCopied, setIsCopied] = useState(false);
-  const { width, height } = useWindowSize();
   const emailButtonRef = useRef<HTMLButtonElement>(null);
 
   // Función para hacer scroll suave hacia la parte superior de la página

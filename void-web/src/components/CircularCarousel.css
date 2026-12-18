@@ -25,23 +25,10 @@
   cursor: grabbing;
 }
 
-.circular-carousel:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(128, 128, 140, 0.55);
-}
 
 .circular-carousel__view {
   position: absolute;
   inset: 0;
-}
-
-.circular-carousel[data-shape='wheel'] .circular-carousel__view {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000000 18%, #000000 82%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000000 18%, #000000 82%, transparent);
-}
-
-.circular-carousel[data-shape='panorama'] .circular-carousel__view {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000000 12%, #000000 88%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000000 12%, #000000 88%, transparent);
 }
 
 .circular-carousel__stage {

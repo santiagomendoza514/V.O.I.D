@@ -1,0 +1,30 @@
+/*
+  El loader del sitio: tres puntos en triángulo que giran un tercio de vuelta
+  por segundo. Toma el color del texto (currentColor), así que sirve sobre
+  cualquier fondo: blanco sobre negro, negro sobre blanco.
+
+  Dimensiones: 40 × 34,6 px (proporción del triángulo equilátero, 1.154) y
+  puntos del 35 %. El preloader de la home lo usa con las mismas medidas, para
+  poder continuar su movimiento sin salto.
+*/
+.void-loader {
+  width: 40px;
+  aspect-ratio: 1.154;
+  --_g: no-repeat radial-gradient(farthest-side, currentColor 90%, #0000);
+  background:
+    var(--_g) 50% 0,
+    var(--_g) 0 100%,
+    var(--_g) 100% 100%;
+  background-size: 35% calc(35% * 1.154);
+  animation: void-loader-giro 1s infinite;
+}
+
+@keyframes void-loader-giro {
+  50%,
+  100% {
+    background-position:
+      100% 100%,
+      50% 0,
+      0 100%;
+  }
+}

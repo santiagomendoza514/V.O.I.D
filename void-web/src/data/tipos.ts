@@ -7,8 +7,6 @@
  * y no se modela aquí porque no cambia nunca.
  */
 
-export type NumeroColeccion = 1 | 2 | 3 | 4 | 5 | 6 | 7;
-
 export type EstadoColeccion = 'proxima' | 'activa' | 'archivada';
 
 export type TipoPrenda =
@@ -148,18 +146,4 @@ export interface Coleccion {
 /** Unidades disponibles de un producto, sumando todas sus variantes. */
 export function stockTotal(producto: Producto): number {
   return producto.variantes.reduce((suma, v) => suma + v.stock, 0);
-}
-
-/** Un producto agotado sigue visible: la colección es su propio archivo. */
-export function estaAgotado(producto: Producto): boolean {
-  return stockTotal(producto) === 0;
-}
-
-/** Tallas con al menos una unidad, en orden de escalado. */
-export function tallasDisponibles(producto: Producto): Talla[] {
-  const orden: Talla[] = ['S', 'M', 'L', 'U'];
-  const conStock = new Set(
-    producto.variantes.filter((v) => v.stock > 0).map((v) => v.talla)
-  );
-  return orden.filter((t) => conStock.has(t));
 }

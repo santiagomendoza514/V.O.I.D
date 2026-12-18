@@ -1,0 +1,198 @@
+/*
+  Preloader de la home. Portado del prototipo "Idea 4.html": negro puro, blanco
+  puro, sin sombras. La tipografía del nombre es Slack Light si está instalada
+  en el equipo y, si no, Cormorant Garamond Light (cargada con next/font).
+*/
+
+.void-intro {
+  --void-intro-fuente: 'Slack Light', var(--font-cormorant), 'Didot', 'Bodoni MT', Georgia, serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Visto ya en esta sesión: el script en línea lo marca antes del primer pintado. */
+.void-intro[data-visto],
+.void-intro-progreso[data-visto] {
+  display: none;
+}
+
+.void-intro-cortina {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: #000000;
+  will-change: transform;
+}
+
+.void-intro-cortina--arriba {
+  top: 0;
+  height: 50%;
+}
+
+.void-intro-cortina--abajo {
+  bottom: 0;
+  height: 50%;
+}
+
+.void-intro-division {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.void-intro-panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: #000000;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Barra de progreso de 1 px en el borde superior. */
+.void-intro-progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10001;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.void-intro-progreso__barra {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Línea de corte de 1 px, de borde a borde, a media altura del nombre. */
+.void-intro-corte {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 20;
+  width: 100%;
+  height: 1px;
+  background: #ffffff;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/*
+  El SVG empieza oculto: en el HTML del servidor sus puntos aún no tienen
+  posición y saldrían en la esquina superior izquierda. Lo muestra el
+  JavaScript cuando toma el relevo del loader CSS.
+*/
+.void-intro-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* El loader del sitio, centrado: lo que se ve antes de que haya JavaScript. */
+.void-intro-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+  color: #ffffff;
+  transform: translate(-50%, -50%);
+}
+
+/* El nombre: 85 % del ancho en el teléfono, 70 % en escritorio. */
+.void-intro-nombre {
+  position: relative;
+  z-index: 10;
+  width: 85vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  will-change: opacity;
+}
+
+@media (min-width: 768px) {
+  .void-intro-nombre {
+    width: 70vw;
+  }
+}
+
+.void-intro-linea {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--void-intro-fuente);
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Máscara en la línea base: nada se ve por debajo del renglón. */
+.void-intro-mascara {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: baseline;
+  padding-top: 0.08em;
+}
+
+.void-intro-letra {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  will-change: transform;
+}
+
+.void-intro-o-caja {
+  display: inline-block;
+  vertical-align: baseline;
+  padding-top: 0.08em;
+}
+
+.void-intro-o {
+  display: inline-block;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.void-intro-cargando {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  z-index: 12;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #ffffff;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}

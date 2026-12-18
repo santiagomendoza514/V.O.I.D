@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, Heart, ShoppingBag, User, Plus } from 'lucide-react';
 import { RUTAS } from '@/lib/enlaces';
-//import MegaMenu from './MegaMenu';
 import HoverMenuItem from './HoverMenuItem'; 
 import CategoriesMegaMenu from './CategoriesMenu';
 import PlusMenu from './PlusMenu';
@@ -25,7 +24,6 @@ const navItems = ["shop all"];
 
 const Navbar = ({ isNavVisible, isScrolled }: NavbarProps) => {
 
-  /*const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);*/
   const router = useRouter();
   const showGlass = GLASS_MODE === 'always' || isScrolled;
   const textTone = 'text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.35)]';

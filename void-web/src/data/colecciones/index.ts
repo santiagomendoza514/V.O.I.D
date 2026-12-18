@@ -80,11 +80,6 @@ export function slugsDeColecciones(): string[] {
   return colecciones.map((c) => c.slug);
 }
 
-export function porNumero(numero: string) {
-  return recorrido.find((c) => c.numero === numero);
-}
-
-
 
 export { muladhara };
 

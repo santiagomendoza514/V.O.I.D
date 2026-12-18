@@ -2,12 +2,16 @@ import Header from "@/components/layout/Header";
 import Hero from "@/components/layout/Hero";
 import CategoryCards from "@/components/CategoryCards"; 
 import Footer from "@/components/layout/Footer";
+import Preloader from "@/components/intro/Preloader";
 
 
 export default function HomePage() {
   return (
-    
+
     <div>
+      {/* Solo en la home. Con el modo espera activo, el middleware manda todas
+          las visitas a /pronto y esta página no se ve. */}
+      <Preloader />
       <Header />
       <Hero />
       <CategoryCards />

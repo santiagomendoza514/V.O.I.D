@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import BorderGlow from './BorderGlow';
 
 /** Sin `href`: la categoría existe en el menú pero aún no tiene prendas. */

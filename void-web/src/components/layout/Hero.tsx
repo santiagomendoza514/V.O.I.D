@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 
 const SLIDES = [
   { src: '/hero1.jpeg', alt: 'Colección nueva temporada' },
@@ -25,7 +25,7 @@ const Hero = () => {
 
   // useReducedMotion lee una media query, y el servidor no puede conocerla: al
   // renderizar en el servidor devuelve null y en el navegador el valor real.
-  // Como de ese valor dependen el zoom y el fundido, framer-motion escribía un
+  // Como de ese valor dependen el zoom y el fundido, motion escribía un
   // transform distinto en el HTML del servidor y en el del cliente, y React lo
   // reportaba como error de hidratación. Hasta que el componente monta usamos
   // el mismo valor en ambos lados; después ya se respeta la preferencia.
